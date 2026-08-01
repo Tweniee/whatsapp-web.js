@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"console.log\\(require\\('./node_modules/whatsapp-web.js/package.json'\\).version\\)\")",
+      "Bash(awk 'NR>=26 && NR<=320' node_modules/whatsapp-web.js/src/util/Injected/Utils.js)"
+    ]
+  }
+}

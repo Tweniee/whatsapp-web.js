@@ -101,12 +101,25 @@ class WhatsAppClient {
       }
 
       // Send message
-      const chat = await this.client.sendMessage(numberId._serialized, message);
+      // Note: on current WhatsApp Web builds the library often fails to read
+      // the sent message back out of its store and resolves undefined, even
+      // though the message was delivered. Treat that as success without an id.
+      const sentMsg = await this.client.sendMessage(
+        numberId._serialized,
+        message,
+      );
+
+      if (!sentMsg) {
+        console.warn(
+          `Message to ${formattedNumber} sent, but no message model returned`,
+        );
+      }
 
       return {
         success: true,
-        messageId: chat.id._serialized,
-        timestamp: chat.timestamp,
+        messageId: sentMsg?.id?._serialized || null,
+        timestamp: sentMsg?.timestamp || Math.floor(Date.now() / 1000),
+        to: formattedNumber,
       };
     } catch (error) {
       console.error("Error sending message:", error);
